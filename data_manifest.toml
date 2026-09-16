@@ -1,0 +1,340 @@
+# rpp-analysis-framework — manifest
+# LLM agents: add [datasets.<name>] BEFORE referencing logical_name in code.
+# Machine overrides: data_manifest.local.toml (gitignored).
+
+[manifest]
+version = "1.0.0"
+project = "rpp-analysis-framework"
+last_updated = "2026-09-15"
+
+[environments.local]
+base_dir = "~/develop/rpp-analysis-framework/data"
+
+[environments.researchcloud]
+base_dir = "/mnt/shared/data"
+
+[phases]
+explore = "jsonl, pkl, xlsx, ad-hoc notebooks"
+semi = "jsonl, markdown+yaml frontmatter"
+frozen = "parquet (duckdb-queryable)"
+
+# Tier roots match this machine's gnb_analysis / Suriano layout.
+# Absolute dataset paths are allowed for cross-repo read-only refs.
+
+[tiers.hot]
+root = "/Users/rikhoekstra/develop"
+mount_check = ""
+
+[tiers.warm]
+root = "/Volumes/2tb disk"
+mount_check = "/Volumes/2tb disk"
+
+[tiers.scratch]
+root = "/Volumes/Extreme SSD/scratch/rpp-analysis-framework"
+mount_check = "/Volumes/Extreme SSD"
+# Laptop fallback: override in data_manifest.local.toml → root = "./output"
+
+[tiers.cold]
+root = "/Volumes/your-cold-archive"
+mount_check = "/Volumes/your-cold-archive"
+
+# Legacy article workspace (naive PRP notebooks + CSVs) for A−E vs Bayesian compare.
+[tiers.collab]
+root = "/Users/rikhoekstra/GNB_artikel"
+mount_check = "/Users/rikhoekstra/GNB_artikel"
+
+# =============================================================================
+# Read-only: republic_delegates_data release (province + attendance 1610–1630)
+# =============================================================================
+
+[datasets.delegates_1610_1630]
+tier = "hot"
+path = "republic_delegates_data/release/final_release_20260701/delegates_1610_1630.json"
+phase = "frozen"
+description = "Delegate roster 1610–1630 with provincie (G-ids); Overijsel typo normalized in code"
+parent = ""
+
+[datasets.attendance_1610_1630]
+tier = "hot"
+path = "republic_delegates_data/release/final_release_20260701/attendance_1610_1630.json"
+phase = "frozen"
+description = "Person–day attendance 1610–1630 (delegate/president flags + provincie)"
+parent = "delegates_1610_1630"
+
+# =============================================================================
+# Read-only: GNB corpus presence (warm) — shared with gnb_analysis
+# =============================================================================
+
+[datasets.gnb_deputy_presence]
+tier = "warm"
+path = "datasets/republic/gnb/deputy_presence.parquet"
+phase = "frozen"
+description = "GNB deputy presence matrix (resolution sessions) — naive RPP input"
+parent = ""
+
+[datasets.gnb_president_presence]
+tier = "warm"
+path = "datasets/republic/gnb/president_presence.parquet"
+phase = "frozen"
+description = "GNB president presence matrix — is_president / chair masking source"
+parent = ""
+
+[datasets.gnb_presidents_info]
+tier = "warm"
+path = "datasets/republic/gnb/presidents_info.json"
+phase = "frozen"
+description = "GNB presidents metadata (id, name, province)"
+parent = ""
+
+[datasets.gnb_deputies_info]
+tier = "warm"
+path = "datasets/republic/gnb/deputies_info.json"
+phase = "frozen"
+description = "GNB deputies metadata"
+parent = ""
+
+[datasets.gnb_persons_id_name]
+tier = "warm"
+path = "datasets/republic/gnb/persons_id_name.csv"
+phase = "frozen"
+description = "GNB person id → display name (REPUBLIC entity table)"
+parent = ""
+
+[datasets.gnb_passport_mentions]
+tier = "warm"
+path = "datasets/republic/gnb/paspoort_mentions_flat.parquet"
+phase = "frozen"
+description = "Passport mention events for rpp_from_passport (1626-1630)"
+parent = ""
+
+# =============================================================================
+# Read-only: gnb_analysis scratch outputs (naive presence-based RPP)
+# Absolute paths — do not write here from this repo.
+# =============================================================================
+
+[datasets.presence_1610_wide]
+tier = "scratch"
+path = "/Volumes/Extreme SSD/scratch/gnb_analysis/presence_1610_wide.parquet"
+phase = "frozen"
+description = "Read-only gnb_analysis 1610-1630 wide presence"
+parent = ""
+
+[datasets.presence_18c_wide]
+tier = "scratch"
+path = "/Volumes/Extreme SSD/scratch/gnb_analysis/presence_18c_wide.parquet"
+phase = "frozen"
+description = "Read-only gnb_analysis 18th-c. wide presence"
+parent = ""
+
+[datasets.rpp_1610]
+tier = "scratch"
+path = "/Volumes/Extreme SSD/scratch/gnb_analysis/rpp_1610.parquet"
+phase = "frozen"
+description = "Read-only naive presence-based RPP 1610-1630 (A − row-mean)"
+parent = "presence_1610_wide"
+
+[datasets.rpp_18c]
+tier = "scratch"
+path = "/Volumes/Extreme SSD/scratch/gnb_analysis/rpp_18c.parquet"
+phase = "frozen"
+description = "Read-only naive presence-based RPP 18th c. (A − row-mean)"
+parent = "presence_18c_wide"
+
+[datasets.rpp_1610_passport]
+tier = "scratch"
+path = "/Volumes/Extreme SSD/scratch/gnb_analysis/rpp_1610_passport.parquet"
+phase = "frozen"
+description = "Read-only passport-based RPP (1626-1630)"
+parent = "gnb_deputy_presence"
+
+[datasets.rpp_deputy_norm]
+tier = "scratch"
+path = "/Volumes/Extreme SSD/scratch/gnb_analysis/rpp_deputy_norm.parquet"
+phase = "frozen"
+description = "Read-only L2-normalized presence-based RPP (resolution era)"
+parent = "gnb_deputy_presence"
+
+[datasets.gnb_calculations_index]
+tier = "scratch"
+path = "/Volumes/Extreme SSD/scratch/gnb_analysis/analysis/calculations_index.json"
+phase = "semi"
+description = "Read-only registry of gnb_analysis calculations"
+parent = ""
+
+# =============================================================================
+# Read-only: GNB_artikel — legacy naive PRP + exploratory Bayes notebook
+# Use to compare naive A−E / PRP vs Bayesian S_i,t
+# =============================================================================
+
+[datasets.gnb_artikel_prp_notebook]
+tier = "collab"
+path = "001_PRP_calculations.ipynb"
+phase = "explore"
+description = "Legacy PRP/RPP calculation notebook (naive baseline reference)"
+parent = ""
+
+[datasets.gnb_artikel_bayes_notebook]
+tier = "collab"
+path = "bayes_analysis.ipynb"
+phase = "explore"
+description = "Exploratory Bayes notebook (Bambi/ArviZ + presence loaders) — not the KL product path"
+parent = ""
+
+[datasets.gnb_artikel_prp_person_notebook]
+tier = "collab"
+path = "06_prp_person_analysis.ipynb"
+phase = "explore"
+description = "Person-level PRP analysis + cosine similarity (legacy)"
+parent = ""
+
+[datasets.gnb_artikel_president_notebook]
+tier = "collab"
+path = "04_president_analysis_updated.ipynb"
+phase = "explore"
+description = "President analysis notebook (chair-day context)"
+parent = ""
+
+[datasets.gnb_artikel_deputy_presence]
+tier = "collab"
+path = "data/deputy_presence.parquet"
+phase = "explore"
+description = "Legacy article deputy presence matrix (local copy under GNB_artikel/data)"
+parent = ""
+
+[datasets.gnb_artikel_deputy_prp]
+tier = "collab"
+path = "data/deputy_prp.csv"
+phase = "explore"
+description = "Legacy naive deputy PRP matrix (CSV) for naive-vs-Bayesian compare"
+parent = "gnb_artikel_deputy_presence"
+
+[datasets.gnb_artikel_deputy_prp_norm]
+tier = "collab"
+path = "data/deputy_prp_norm.csv"
+phase = "explore"
+description = "Legacy L2-normalized deputy PRP"
+parent = "gnb_artikel_deputy_prp"
+
+[datasets.gnb_artikel_president_presence_csv]
+tier = "collab"
+path = "data/president_presence.csv"
+phase = "explore"
+description = "Legacy president presence CSV (article workspace)"
+parent = ""
+
+[datasets.gnb_artikel_all_present_filtered]
+tier = "collab"
+path = "data/all_present_filtered.csv"
+phase = "explore"
+description = "Legacy filtered all-present table used by bayes_analysis.ipynb"
+parent = ""
+
+# =============================================================================
+# Outputs (this repo) — Bayesian RPP; write via data_io.save_*
+# =============================================================================
+
+[datasets.rpp_bayesian_global_gnb]
+tier = "scratch"
+path = "rpp_bayesian_global_gnb.parquet"
+phase = "frozen"
+description = "Global Bayesian KL RPP S_i,t on gnb_deputy_presence (decay default)"
+parent = "gnb_deputy_presence"
+
+[datasets.rpp_bayesian_passport_topic_gnb]
+tier = "scratch"
+path = "rpp_bayesian_passport_topic_gnb.parquet"
+phase = "frozen"
+description = "Subject-gated Bayesian RPP on passport topic-calendar T_x (production gate)"
+parent = "gnb_deputy_presence"
+
+[datasets.rpp_bayesian_passport_pilot_summary]
+tier = "scratch"
+path = "analysis/rpp_bayesian_passport_pilot_summary.jsonl"
+phase = "semi"
+description = "Corpus pilot summary: topic vs person-linked compare + assumptions"
+parent = "rpp_bayesian_passport_topic_gnb"
+
+[datasets.rpp_province_cosine_global]
+tier = "scratch"
+path = "rpp_province_cosine_global.parquet"
+phase = "frozen"
+description = "Pairwise gewest cosine on decay Bayesian S from attendance_1610_1630 (Step 8, unmasked)"
+parent = "attendance_1610_1630"
+
+[datasets.rpp_province_cosine_global_summary]
+tier = "scratch"
+path = "analysis/rpp_province_cosine_global_summary.jsonl"
+phase = "semi"
+description = "Coverage + pair extremes for global province cosine (delegates release)"
+parent = "rpp_province_cosine_global"
+
+[datasets.rpp_bayesian_global_delegates_1610]
+tier = "scratch"
+path = "rpp_bayesian_global_delegates_1610.parquet"
+phase = "frozen"
+description = "Decay Bayesian S on attendance_1610_1630 wide presence (unmasked; Step 8 input)"
+parent = "attendance_1610_1630"
+
+[datasets.presence_delegates_1610_1630]
+tier = "scratch"
+path = "presence_delegates_1610_1630.parquet"
+phase = "frozen"
+description = "Wide presence (date × G-id) from attendance_1610_1630; NaN before first day"
+parent = "attendance_1610_1630"
+
+[datasets.rpp_bayesian_masked_delegates_1610]
+tier = "scratch"
+path = "rpp_bayesian_masked_delegates_1610.parquet"
+phase = "frozen"
+description = "Decay Bayesian S on attendance_1610_1630 with mask_presidents=True (Step 9)"
+parent = "attendance_1610_1630"
+
+[datasets.rpp_province_cosine_masked]
+tier = "scratch"
+path = "rpp_province_cosine_masked.parquet"
+phase = "frozen"
+description = "Pairwise gewest cosine on president-masked Bayesian S (Step 9)"
+parent = "rpp_bayesian_masked_delegates_1610"
+
+[datasets.rpp_province_cosine_delta]
+tier = "scratch"
+path = "rpp_province_cosine_delta.parquet"
+phase = "frozen"
+description = "Cosine delta masked − global (Step 9 vs Step 8)"
+parent = "rpp_province_cosine_masked"
+
+[datasets.rpp_province_cosine_masked_summary]
+tier = "scratch"
+path = "analysis/rpp_province_cosine_masked_summary.jsonl"
+phase = "semi"
+description = "Masked province cosine + Δ extremes vs Step 8"
+parent = "rpp_province_cosine_masked"
+
+[datasets.rpp_high_s_tail_eval]
+tier = "scratch"
+path = "analysis/rpp_high_s_tail_eval.jsonl"
+phase = "semi"
+description = "Step 10 high-S tail metrics + top person-days on passport T_x"
+parent = "rpp_bayesian_passport_topic_gnb"
+
+# Legacy planned names (kept; 1610 wide path may be used later)
+[datasets.rpp_bayesian_1610]
+tier = "scratch"
+path = "rpp_bayesian_1610.parquet"
+phase = "frozen"
+description = "Bayesian KL RPP on presence_1610_wide — optional later era"
+parent = "presence_1610_wide"
+
+[datasets.rpp_bayesian_compare_summary]
+tier = "scratch"
+path = "analysis/rpp_bayesian_compare_summary.jsonl"
+phase = "semi"
+description = "Step 11 high-S tail: frozen naive rpp_deputy_norm vs Bayesian global/topic on T_x"
+parent = "rpp_deputy_norm"
+
+[datasets.rpp_high_s_historical_anchors]
+tier = "scratch"
+path = "analysis/rpp_high_s_historical_anchors.jsonl"
+phase = "semi"
+description = "Step 12: high-S top person-days with names + passport-day resolution context"
+parent = "rpp_high_s_tail_eval"

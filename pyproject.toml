@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpp-analysis-framework"
+version = "0.1.0"
+description = "DH pipeline with manifest-based data paths"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0",
+    "pyarrow>=24.0",
+    "tomli-w>=1.0",
+    "openpyxl>=3.1.2",
+    "ipykernel",
+    "numpy>=2.5.1",
+    "scipy>=1.18.1",
+    "matplotlib>=3.11.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["data_io", "tests"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

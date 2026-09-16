@@ -1,0 +1,134 @@
+{
+  "project": "rpp-analysis-framework",
+  "last_updated": "2026-09-16 12:43",
+  "active_focus": "M5 T2 \u2014 person aggregates over dossier series T_x",
+  "tasks": [
+    {
+      "id": "S0",
+      "title": "Docs + global Bayesian RPP (Steps 1-4)",
+      "status": "done",
+      "notes": "Framework, rpp_bayes, inspection notebook, SvZ; decay default"
+    },
+    {
+      "id": "S1",
+      "title": "Subject-conditioned RPP + corpus write (Steps 5-7)",
+      "status": "done",
+      "notes": "S^(x) on passport T_x; global+topic parquets via data_io"
+    },
+    {
+      "id": "S2",
+      "title": "Province cosine global + chair mask (Steps 8-9)",
+      "status": "done",
+      "notes": "attendance_1610_1630; Overijsel fix; masked \u0394 \u2248 0"
+    },
+    {
+      "id": "S3",
+      "title": "High-S tail + province prior sensitivity (Step 10 + \u00a72)",
+      "status": "done",
+      "notes": "rpp_high_s_tail_eval; baseline=province sensitivity-only (DECISIONS)"
+    },
+    {
+      "id": "S4",
+      "title": "Naive\u2194Bayes high-S compare (Step 11)",
+      "status": "done",
+      "notes": "0/25 naive\u2229Bayes; notebook \u00a74 side-by-side"
+    },
+    {
+      "id": "S5",
+      "title": "Historical anchors (Step 12)",
+      "status": "done",
+      "notes": "25/25 named+province; notebook \u00a75; M4 closed"
+    }
+  ],
+  "metrics": [
+    {
+      "scope": "S0",
+      "name": "Framework",
+      "label": "Framework",
+      "value": "Bayesian_KL_Divergence"
+    },
+    {
+      "scope": "S0",
+      "name": "Initializer",
+      "label": "Initializer",
+      "value": "Global_Assembly_Baseline_Opt3"
+    },
+    {
+      "scope": "S0",
+      "name": "MemoryDefault",
+      "label": "MemoryDefault",
+      "value": "exponential_decay_gamma_0.99"
+    },
+    {
+      "scope": "S1",
+      "name": "SubjectLayer",
+      "label": "SubjectLayer",
+      "value": "gated_KL_on_Tx"
+    },
+    {
+      "scope": "S2",
+      "name": "ProvinceSource",
+      "label": "ProvinceSource",
+      "value": "attendance_1610_1630"
+    },
+    {
+      "scope": "S3",
+      "name": "TailTopKOverlap",
+      "label": "TailTopKOverlap",
+      "value": "2_of_25_topic_vs_global_after_gate_fix"
+    },
+    {
+      "scope": "S3",
+      "name": "ProvincePrior",
+      "label": "ProvincePrior",
+      "value": "sensitivity_only_not_default"
+    },
+    {
+      "scope": "S4",
+      "name": "NaiveSource",
+      "label": "NaiveSource",
+      "value": "rpp_deputy_norm"
+    },
+    {
+      "scope": "S4",
+      "name": "TailOverlapNaiveVsTopic",
+      "label": "TailOverlapNaiveVsTopic",
+      "value": "1_of_25"
+    },
+    {
+      "scope": "S4",
+      "name": "TailOverlapNaiveVsGlobal",
+      "label": "TailOverlapNaiveVsGlobal",
+      "value": "6_of_25"
+    },
+    {
+      "scope": "S4",
+      "name": "TailOverlapTopicVsGlobal",
+      "label": "TailOverlapTopicVsGlobal",
+      "value": "2_of_25"
+    },
+    {
+      "scope": "S5",
+      "name": "NamedCoverage",
+      "label": "NamedCoverage",
+      "value": "25_of_25"
+    },
+    {
+      "scope": "S5",
+      "name": "MentionedInResolution",
+      "label": "MentionedInResolution",
+      "value": "2_of_25"
+    },
+    {
+      "scope": "S5",
+      "name": "ProvinceCoverage",
+      "label": "ProvinceCoverage",
+      "value": "25_of_25_deputies_then_delegates"
+    }
+  ],
+  "blockers": [],
+  "next_actions": [
+    "Next: T2 person aggregates over passport T_x (sum/mean S^(x)); clear chat first.",
+    "Plan: plans/subject_units_dossier_person.md"
+  ]
+}
